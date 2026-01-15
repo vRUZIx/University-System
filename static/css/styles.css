@@ -1,0 +1,240 @@
+/* =========================================
+   1. Variables & Reset
+   ========================================= */
+:root {
+    --primary-color: #0f172a;       /* Dark Navy */
+    --secondary-color: #3b82f6;     /* Bright Blue */
+    --accent-color: #f59e0b;        /* Academic Gold */
+    --text-dark: #1e293b;
+    --text-light: #64748b;
+    --bg-color: #f1f5f9;            /* Cool Gray */
+    --card-bg: #ffffff;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* =========================================
+   2. Navigation Bar (Glassmorphism effect)
+   ========================================= */
+nav {
+    background: linear-gradient(135deg, var(--primary-color), #1e293b);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centered links */
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    margin: 0 1rem;
+    padding: 0.6rem 1.2rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 30px; /* Pill shape */
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   3. Main Container
+   ========================================= */
+main {
+    max-width: 1000px; /* Wider for grid layout */
+    width: 90%;
+    margin: 3rem auto;
+    padding: 0; /* Remove padding from container, let cards handle it */
+    background-color: transparent; /* Remove white box, let cards float */
+    box-shadow: none;
+    flex: 1;
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    background: -webkit-linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h2 {
+    border-left: 5px solid var(--accent-color);
+    padding-left: 1rem;
+    margin-top: 2rem;
+}
+
+/* =========================================
+   4. Lists as Cards (The Major Transformation)
+   ========================================= */
+ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Responsive Grid */
+    gap: 20px;
+    list-style: none;
+}
+
+/* The Card Style */
+li {
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Hover Effect for Cards */
+li:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--secondary-color);
+}
+
+/* Top decorative bar on cards */
+li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+li:hover::before {
+    opacity: 1;
+}
+
+li strong {
+    display: block;
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+/* Text inside cards */
+li small, li p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+/* =========================================
+   5. Buttons & Links inside Main
+   ========================================= */
+/* Transform the "View Details" links into Buttons */
+li a {
+    display: inline-block;
+    margin-top: auto; /* Push to bottom of card */
+    background-color: var(--secondary-color);
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.2s;
+    align-self: flex-start;
+}
+
+li a:hover {
+    background-color: #2563eb; /* Darker Blue */
+    text-decoration: none;
+}
+
+/* Links in paragraphs (like Home page text) */
+p a {
+    color: var(--secondary-color);
+    font-weight: bold;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+/* =========================================
+   6. Footer
+   ========================================= */
+footer {
+    background-color: var(--primary-color);
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.9rem;
+    border-top: 4px solid var(--accent-color);
+}
+
+/* =========================================
+   7. Home Page Specifics
+   ========================================= */
+/* If the content isn't a list (like the Home page), wrap it in a container style */
+/* Note: Since we can't change HTML classes easily, we target p inside main roughly */
+main > p {
+    font-size: 1.1rem;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 1rem auto;
+    color: var(--text-light);
+}
+
+/* The "View Courses" button on Home Page */
+main > a {
+    display: block;
+    width: fit-content;
+    margin: 2rem auto;
+    background: var(--accent-color);
+    color: #fff;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+main > a:hover {
+    transform: scale(1.05);
+}

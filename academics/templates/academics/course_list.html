@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Course Catalog</h2>
+
+    {% if courses %}
+        <ul>
+            {% for course in courses %}
+            <li>
+                <strong>{{ course.department.code }} - {{ course.title }}</strong><br>
+                Credits: {{ course.credits }}<br>
+                <a href="{% url 'academics:course_detail' course.id %}">View Details</a>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No courses available.</p>
+    {% endif %}
+{% endblock %}

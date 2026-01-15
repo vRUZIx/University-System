@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>{{ course.department.name }}: {{ course.title }}</h2>
+    <p>Credits: {{ course.credits }}</p>
+
+    <h3>Enrolled Students</h3>
+    <ul>
+        {% for student in students %}
+            <li>{{ student.first_name }} {{ student.last_name }}</li>
+        {% empty %}
+            <p>No students enrolled in this course.</p>
+        {% endfor %}
+    </ul>
+{% endblock %}

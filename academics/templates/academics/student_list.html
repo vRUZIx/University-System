@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Student Directory</h2>
+    <ul>
+        {% for student in students %}
+            <li>
+                {{ student.first_name }} {{ student.last_name }}
+                <small>({{ student.courses.count }} courses)</small>
+            </li>
+        {% empty %}
+            <p>No students registered.</p>
+        {% endfor %}
+    </ul>
+{% endblock %}

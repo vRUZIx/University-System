@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>{{ uni_name }}</h1>
+    <p>Welcome to the course registration system.</p>
+    <p>Current Date: {{ current_date|date:"F j, Y" }}</p>
+    <a href="{% url 'academics:course_list' %}">View Courses</a> |
+    <a href="{% url 'academics:student_list' %}">View Students</a>
+{% endblock %}
